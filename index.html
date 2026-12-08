@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jan Key Chu Lao - CV y Tarea 1 de Arquitectura basada en servicios</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@v10.3.1/ol.css">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    background-color: #eef2f5;
+    color: #1f2a33;
+    line-height: 1.55;
+  }
+
+  /* ---------- Barra de navegación ---------- */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: #0b2740;
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    padding: 8px;
+  }
+  nav a {
+    color: #d6e4f0;
+    text-decoration: none;
+    font-size: 14px;
+    padding: 6px 14px;
+    border-radius: 20px;
+  }
+  nav a:hover { background-color: #1d5c8c; color: white; }
+
+  /* ---------- Encabezado: CV ---------- */
+  .cabecera {
+    background: linear-gradient(135deg, #0b2740 0%, #12395b 55%, #1d6a8c 100%);
+    color: white;
+    padding: 44px 20px 40px 20px;
+  }
+  .cabecera-contenido {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .foto {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    background-color: white;
+  }
+  .identidad { flex: 1; min-width: 260px; }
+  .identidad h1 { margin: 0; font-size: 38px; letter-spacing: 0.5px; }
+  .identidad .cargo { font-size: 19px; color: #9fd3f0; margin: 4px 0 12px 0; }
+  .identidad .resumen { font-size: 15px; color: #e3edf5; max-width: 720px; margin: 0 0 14px 0; }
+  .etiquetas { display: flex; flex-wrap: wrap; gap: 8px; }
+  .etiquetas span {
+    background-color: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 16px;
+    padding: 3px 12px;
+    font-size: 13px;
+  }
+  .contacto { margin-top: 14px; font-size: 14px; color: #d6e4f0; }
+  .contacto a { color: #ffffff; }
+
+  /* ---------- Contenedor general ---------- */
+  main { max-width: 1100px; margin: 0 auto; padding: 28px 20px 40px 20px; }
+  .titulo-bloque {
+    font-size: 24px;
+    color: #12395b;
+    margin: 10px 0 16px 0;
+    padding-left: 12px;
+    border-left: 6px solid #1d6a8c;
+  }
+  section, .tarjeta-cv {
+    background-color: white;
+    border: 1px solid #d5dde3;
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 22px;
+  }
+
+  /* ---------- CV en dos columnas ---------- */
+  .cv {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 22px;
+    align-items: start;
+  }
+  .cv .tarjeta-cv { margin-bottom: 0; }
+  .columna { display: flex; flex-direction: column; gap: 22px; }
+  .tarjeta-cv h3 {
+    margin: 0 0 12px 0;
+    color: #12395b;
+    font-size: 18px;
+    border-bottom: 2px solid #e3ebf1;
+    padding-bottom: 6px;
+  }
+  .linea-tiempo { list-style: none; margin: 0; padding: 0; }
+  .linea-tiempo li {
+    position: relative;
+    padding: 0 0 14px 22px;
+    border-left: 2px solid #c6d6e2;
+    margin-left: 6px;
+  }
+  .linea-tiempo li:last-child { padding-bottom: 0; }
+  .linea-tiempo li::before {
+    content: "";
+    position: absolute;
+    left: -7px;
+    top: 4px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #1d6a8c;
+  }
+  .linea-tiempo .fecha { font-size: 13px; color: #1d6a8c; font-weight: bold; }
+  .linea-tiempo .puesto { font-weight: bold; }
+  .linea-tiempo .lugar { font-size: 14px; color: #4b5b68; }
+  .lista-simple { margin: 0; padding-left: 18px; }
+  .lista-simple li { margin-bottom: 6px; font-size: 14px; }
+  .lista-simple small { color: #5b6b78; }
+
+  /* ---------- Tarea ---------- */
+  h2 { color: #12395b; border-bottom: 2px solid #12395b; padding-bottom: 6px; margin-top: 0; }
+  h3.sub { color: #1d5c8c; margin-bottom: 6px; }
+  code { background-color: #eef2f5; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+  .galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    gap: 18px;
+  }
+  .visor { width: 100%; height: 430px; border: 1px solid #9fb3c2; border-radius: 4px; }
+  .mapa a.peticion { font-size: 13px; }
+  .mapa {
+    border: 1px solid #d5dde3;
+    border-radius: 6px;
+    padding: 10px;
+    background-color: #fafcfd;
+    text-align: center;
+  }
+  .mapa p { margin: 6px 0; font-size: 14px; }
+  .descargas { list-style: none; padding: 0; }
+  .descargas li { margin: 10px 0; }
+  .boton, button {
+    display: inline-block;
+    background-color: #1d5c8c;
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 5px;
+    padding: 9px 16px;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .boton:hover, button:hover { background-color: #12395b; }
+  button.secundario { background-color: #6b7f8e; }
+  .formulario {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px 20px;
+    margin: 14px 0;
+  }
+  .formulario label { display: block; font-weight: bold; font-size: 14px; margin-bottom: 4px; }
+  .formulario input { width: 100%; padding: 7px; border: 1px solid #9fb3c2; border-radius: 4px; font-size: 15px; }
+  #urlGenerada {
+    word-break: break-all;
+    background-color: #eef2f5;
+    border-radius: 4px;
+    padding: 10px;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    min-height: 20px;
+  }
+  #mensaje { color: #b3261e; font-weight: bold; }
+  .vista-mdt { max-width: 420px; width: 100%; border: 1px solid #9fb3c2; }
+  footer { text-align: center; font-size: 13px; color: #5b6b78; padding-bottom: 24px; }
+
+  @media (max-width: 800px) {
+    .cv { grid-template-columns: 1fr; }
+    .cabecera-contenido { justify-content: center; text-align: center; }
+    .etiquetas { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#cv">Curriculum Vitae</a>
+  <a href="#capas">1. Capas publicadas</a>
+  <a href="#mdt">2. Descarga del MDT</a>
+</nav>
+
+<!-- ================= ENCABEZADO: CURRICULUM VITAE ================= -->
+<header class="cabecera">
+  <div class="cabecera-contenido">
+    <img class="foto" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCADUANcDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD3+iiigAooooAKKKKACiiigAoopksscMTSSuqIoyzMcACgB9FcPcfFHRor6SCCG5uY0ODNGo2k+2TyPepf+FkaYY2KwvvBGI2kVSc9+tAro7MnHWmLIrsyg/MvUdxXlWu/FGSG8H9mxKyjllds89vwrjIvHWrDUjcvqohlZv3koUMcE9Ap7D6etAXR9F013WNC7sFUDJJOAK8Zf4k6pbwCWyvJbuHG2SW6gT5GOcbdmN3TuMD17Vwms+O/EGqOyTX9xKg5wCEX8higLnvlz440+K5eC1tby+2HDSQKoQH0DOygn6ZqxZeMNKu7kW0pms7kjIiuo9ufowyp/A8V83WfiW+s4wG1C5jK5KbX6Z7Y7df1qpfeNPE2oahb3cmoyDyJA8ADf6vHoOnr1607BdH131GRRXkfws+KR1yb+wtZMcd91t5l4WUf3cdjXrlIYUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFNkbZEzegzQBzXijx1o/haOVbubddJH5iwqOT6fma8W8XfEjxDqVklvMYIo7ttwtoVOVUcgM3c+2Kx/iddGbxJLJ5pdmI3856Vy2o6os00c6jaQuF+X7tNITZZu9XngSNBK/nkZY9l9gP61kSX88km5pmJ65NLJKLjMjOfMxnd3NVWlGMKoHqe9aJEG3DfyHT3mkkYbSFU5+Y9c1iNOZJOMr+NTx/vbV4Q2W6jNVY4ySeORQBqDVHFqlurM+3JJzgfl3+poe/MyeXuaM45KnGRWeqcEnj0prM+7gk445osBocbFRHUepJxj9KlnnigtjskwR/dOCT9etZgnZeNppriSQktnjt6UAami3jNq1tO2BLHKrbxwTznkjvx1r6S8JeNbq61KDTtQ8spcwCa3lU/QFSc9ec18x6YFjulaQArkZB7jNd/beJbgajY3DM5t7aPyvLjbZwVC44x6D8qiW5SZ9PK4bOKdXJeBvEsXiG1uPJkeRIiuDICGUEcA8DPA611tSUFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFeY/Ezxjcaez6Ras8Em1XaULkMpzx7V6d0GTXzf8Y7mceOndAuxoECOGyCBn9c0AzhtXEk5acyBwTyxPWsXaXBXZ05HNaEl5Ky+XIVJ9Ac1TE8r71XAHfAq0QRugjjwOpqIRsTjBrRstPkupBwT2FdBHoGFX5R71EqqiaRpOWpy8cDLz0IoKyD5in411/8AYxZgAgq0vh3zkAaKo9ui/YM4VI2fqppZLORSGIOK9FtfC0asGdQVHarV94aSaDEKYI5xjrTVZXE6LseXbWUjA59+1WFKcFtpx1UjGa6z/hELiaTG3Cj9aZJ4KuYyWHA9av2sTN05HLvwikAA7s/X2qd51nt/Lid0JGG3YyD3q5daXcWbE+WSAMZArJ3eXKDt74waq6exDi1udj4O8b3vg+d1s2QwykK6OMhsDj/9efWvpvRdUh1vRrTUoMeXcRhwAc7T3H1ByPwr45SGF4n2EeYy7Ruzgcjn2r6J+CN48vguS0diy291IkbexCtj82qWVE9MooopFBRRRQAUUUUAFFFFABRRRQAUUUUAMlcRxszdAPSvl/4ga0Nb1u4lZ0+zwMVRxgZGevGc8+9fSepyxwWdwbpwlsyHMh4EfHc9h718bXs9xNqU1x5jDzGOSrYyCen0poTG4V/mjBVDxuYct9BWlp+n+Y6KwABP+c1ThK7sbcnPLE810mjW5ubpFQZJIzSk7IIrU3LDSIogpRMbq2hpbBAQprSt9NkVY/lXOMDitqGzaOAhwoDDuPSudwvqzqU7aI5FbLy36c1ZW3PGc/hWncxRtLlTn8aRIlJxk8VjbU3TuiCKED+Gr0UShe1NWANUgiKjg8VSRLI3jAyRULY2kHvVgq5bAGT9KhlR1XlR+FDEjLuLSKXIZAQfWuL8QeG0UtNAmPYCu8YHHIqC4gSWJlYZyKKcmmKpFNHjAaSOTaFzg9MV9E/A3efC94HVsrdE7ieOVXgflXh2p2q22qOFIHPGelfRPwkSCLwJbLEP3hdmmPqx/wDrYrtucS3O6ooopDCiiigAooooAKKKKACiiigAooooAwvGd19j8GaxMCQwtZFXAzyVIFfJiWpYqzFvLPDA44Pt/wDXr6k+Ij+Z4I1iCKUpMtuZOPQHP5dq+Y4BcXMqQxnMknAXpu9zQBBLsE0cMCkZHJNeieEdOS3gW4mO0H+I9qwW8Nrptj5ryiW+kU+WGOBu7BR35/yKwrc6tcXrWFxdXcbRE+YhYjbjtis7qWtzVpw0tue0zeJNPsosRkySgdhxWNceLXn3bmVVxjArhE02LpI00mP78hNP/syFeV3KP9liKHZhFNHXf8JHAOGOKsx6pFMAUfOe1cG9iSdonmx/10P9aFt7yD5oLogjoGrN010Zoqr6o9FjviHwePSr0d7kYry8+K72x/c3UKsSOv8AhVqDxn+73mMYzjkkH+Rpeyn0K9tDqelrdhWx605pA/Oc1wUHiprrmO3kbH90E/0qd/El2owtpMv/AAH/ABIpckgdSB10kYzkVCsOZMeorBg8S5jxMkv/AH7JNX7HxBZSXAV51Q5438Y/OhQaYnUi1uee+IECaxKAf4iDmvZPgpeSNolzayY2rJuQk9fYfl+teUeOhGnieUxurI4EileQc16f8HNHnjWa9lyYdiGPuMsM/n/9b1rq6HH1PXKKKKCgooooAKKKKACiiigAooooAKKK80+K3i+TSraLRrKUrc3IzKynlU9PxqZSUVdl06bqS5Ucr8WPEHka5NHbXSTQy24RvLYNt55X9P1rx1bu6+3rcWr7ZFDYIH3RXSXESTxMZFDD39apaXp2+6MJH3up9s1MZpq5dSk4SsjV8P2MhVby9ZpZW53Ocn9as3JiTxFPOo4e3QceoAB/UGurhsEa3SONegwABXPX9qNO1ZJpx+5kUxlyOFOeM/rWcdXc0m/dsYtxcvLchIy2T2X5R+dUJ7+SGcxND8wODl+ldJfQxyqNirgdCBWRLpqzTF2RyT1IOM1qrdTFqXQZbTOu2UllVgcEtkGrXnmR8+ooazLIsZBUKMAA9qhu9mm24GT5r/dXuB60rXYrNO5l3w+2X/lZG2Mc+5qCWz8uM5KnHIAGOa7Dwz4bMiC5vF+eTkIew96u+K/Cf/Ev+1Wa/PGNxQdx3oVRc1jR0vdv1M+3mW3sYkjO1Qg6d+KhOoQbsNJz69azreUz6UgVWZkG1tvp2rOuvOSdfL3rGR1296fJdmbnpsdhbS20mCHUn61YYROMSKHUdjzWHawznTFnklHOcRyDkj2rU0svKu1lb2DdqVmg0Zm661vDMgjjV43TO1+dre3tXu3wpnmuPAFm00aIFd0j2rjKg4BPvXiNxpZuvFtvYsceY6Y4zjdgDj8TX0ro+mQaNpFrp9sMRQRhR7nufxOa06GdtS9RRRQMKKKKACiiigAooooAKKKKACvnL4kxzN8Q9QMpJA27M+m0Yr6Nrx34w6T5ep2GqIvyzKYZD7jp+h/SsqyvE6sJPlqep5uyf6JtJ25GaveHLFXvGdvmAUcj1rG1G4ZHMag+grrfCsfl6bFIfvPwfzrn5mo2OqULtSNreITt7AVWvJIp4iJdrDsCKW6bDt+dVGXeOaFJ2MnBXMaa2gQ/unliHojcD8DkVBiVPu3w/wCBw5/liujSyiIDEZp5sLdh9wVftGT7NHJvcXStlJ4i3qsRz+pNS2Gkm4vBd3hLkHPz9Sa2rq2t7VchBx2otw8g3KvFDm2hqnG5r2TbWXFasjfuxxxjvWVYkKoL8c1teZHPbgAcis0Wzze5046TrlwY4Wa1m+YKo6Z9B7Uqx2ErForgI3dTx+YrqtTtBKQvSReVNZzWrt8ssSyY45Ga1VTuYul2KdvZx7g2+JvcGtl7myigQsy+cowFUZJ9Kqxabak/NZwfjEP8K2dPt4LeQGOGNMf3VApqoiXTZzMVrqGm6zDq91iO6mPnRqeTGAcKD717b4P8R/8ACR6UZZABcQtslx0J9a8x8XyhpLVxjADf0rofg8zNb6kf4Sy4/Wmpv2lh+yXsObqen0UUVucoUUUUAFFFFABRRRQAUUUUAFcx490Q674UuYEGZosSx465HX9M109FJq6sOLcXdHzJBoFxcyLLe27KqHBKyKN/v7V0lvbpZ2scMX3V6c5r0TxF4AttWZp7Kb7LMeqkZQ/4Vwd3ZSaY32KVg0kPyMR0JHpXHUi47noU6insVLrmQEfjUX3QO5qZ8HrVWWXGAPzqEzRolWfD4JqYzgDNZvmc0jSmRti/jVEuwl0/nfMfu55NWZL6GxtfMkkWNFHJNRuF8gpxjFYUsZDbHkLR9NrVSVyb2N+y1CK9iEsEgdD7Y/Q1rpdCKMFpAg9ScVyllstxlOB0xUl3YxakySTAsUPyjPFDiHMdVeMs1sJVPzrz9RRbbJFG7rVTTLZhYiNydoGFBPanwMY3MbdQagrQutbjGVNKq7RmkWTPWnu3FBDMTxGWkjixy3IUCvUvh7ob6L4bTzk2zXB8xgeoHb/PvXP+FfDy6tqwvrqPNra/cVujvXpldFKGvMzGtV91QQUUUVucoUUUUAFFFFABRRRQAUUUUAFFFFABXkXi+PyvElyCOrbvz5/rXrtea/EW0MWpwXQHyzR7c/7Q/wDrYrDEK8bnRhnadjj5fug9qzpSf1rQQ74iO4qjOMNXLE7ZFYkgE1AHYLwec5qw5GDWbc287nMchQeorSJlK5dDO38RoFmCQTzz3rNae/tVCkI6/wB8DBNRm9mY/vI5z7gZ/rWiiyUjda32IoVc59KsxwyKqnBArAg1YRRlfOdM9mU8VoWetkNjzUmTuueRQ4sbidFa3WxQHAFNuJAZQ6HIbrVCW6t5Ig6yhMngMRmnwv5igA9+KzaCLaZpRSEirlvC93cw28f35GCj8aoRcV1/gjTzcam144zHbrwf9o//AFs0QV3YVSVlc7qws49PsoraL7qLjOOp7mrNFFdpwhRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABXP+MtNGo+HpiB+8g/er+HX9K6CuZ8cawdK0JgmN07rESewY4P86mduV3Kg7SVjydMqxHpUFyP4h0qxKymTcD1qGXB+h61wo9FszyOc0qDmnFdrFfypUHz1RJFIowcjI9KgBWNvlIx6GtNok6A5qlPYFuQSAfSqUrBYB5cmf3aMCMHjNTra2TpgWqFj/s1STTJUbIbP41pQW8q4BP61XOF2C6dbxxkmJdx9ulLbp5coHbPFW5IWCc9aSKPH1rNu4ti7AjzSrGilnchVUdzXr2g6WukaVFbcGQ/NIR3Y/wCcVzvgvw4YEXVLtP3jD9yhH3R/e/wrta6aULK7OSrPmdkFFFFamQUUUUAFFFFABRRRQAUUUhIAyTgUALRVZ9QtE4a4jz6A5qvJrVonAZmPsMfzoFdGjRWZ/bCsuViyP96s/VdfCW7JGNhx8xz0FAuZG1JfW6Ps3hn/ALq81xHjlHvtAviF3MqGRB7ryP1FaGlFmtPtMgIaXlQey0mox+fbSRnoykUWuiOd3PGUvvMjWQHhhmrMd2sg2sa56Hfazz2UmQ0MjIM+meKsrIVPWuFqzPUTurm1IM/hUKv+Y7VBDdZG1jTnGfmU4PYigZZEvvVmJwwCnqayTIQ3zjHuOlWIpRgYP4igdzWVE4B7dKmVhnHGKzUuMHl6nim3t1z9KLCbLkrFlwtdN4N8Of2ldfa7lM2sJ6H+NvT6VzSIOrcDsK9h8OwLb+H7FFAGYgxx6nn+taUo3ZhVk0jUAwMCiiiuo5gooooAKKKKACiiigAooooAx59dUZEERJ9W4rLur6e4QmSQkDoo4FUST1qCa78uIvjK9AScZqrHO5NhbyeZdc9Aas3ERGWUkk1TtGVZCzADPPBrQDCRe+PrQDKsE5VCGbGPU1SmVru5igXkO2W+g/yKuyRiPe/oMCjRrctPJcsOvC/QUh3tqawGxVQcADFRT/dqZh81RTD5aZJ4v4205rHXftiKfKmyrEdmH/1v5VjK+4c16l4i0xNTs7iBsAtyrHs3UH868rEbwyNDKpWRDtYHsRXJVjZ3PSoTvGxYVqlSZl4PNVhwakzxWJ0FpZlPXFSokZ5x+VZ+Oatwx5xzQMtpHEGyRmr0DcjYuKqxRD61fhGBSuS0TmQRRNI54VST9BXpHgLWTd6NFbzN8yDCk/qP8+teQeIbv7PpMyqfmkGwfj1rtPBlyxsrd843oBXRQ3Oauet0Vj2OoEYSXJFa4YMMg5BroOdSuLRRRQMKKKKACiiigAooooA8/wAEna/P1NVb/wCaLg5xV5dtxFx96qc0R8p1PpVHOiK2BeNRk/hWgpjtk2+a7MeijH+FZkGfKYDqBxTrcnzQ3VulBTLN0xIWMDDMeec/54rYtIzFbqgGMCs+zh+03rSN92P+dboVcYFFiJEH8VMl+7U7gL061SmuIs7fNj3em4UAjKuly5xXnfjPTvs97DfRrhJfkfH94dP0/lXpEpG9iax9X06PVrCa1b5WYZRvRh0NZzjzKx0Upcsrnl+MrxQKe0ckMzwyKVkjYqw9CKeIJCu/y22/3scVxHpIRBmr0C4qtGlXoI+c1NxlqMZGKtqoVMniokwvPeory5EMDMT9KQmct4vvsKiKeA44r0TwTKzaNbn0UGvIvEEpmKA8ksP51614QRoII7fsqAfpXZTVkjjq63PR1ANuk6AnjkD+dadndF4BjOV9azdMc+QyHsasqnksSnCnqPSug4zUS7B4bipw6t0YGufa9jU4LD8OaR59y8bhSsWpM6Oiueglm34R2H41rRXDgYk59xRYami3RTFkR/un8KfSLCiiigDziB2SQAHvV24UFM45IooqjnRl2n8YqS1A3n2FFFBTNLTWKwkj+JzmtGaZorZ5FxlRnmiigl7nkvivxVq7zy26XJijHaMYrx3UdQvRqjt9suCwIIYytkfjmiioW50WXKe/eGriaXw1YPLK8jtAhLOcknaK6GIBoQSOcUUUEs5ufTLKTUpLp7dTK5yc9M+uOlWG4IUAbfTtRRXHLc7o7GBrlhb26JPCmxmbBA6flWbCSKKKzZqti0jHFZepuzSKhPy0UUR3FLY5PU1B1ezjP3TMoP517H4fUABh1NFFdkehxVOp3dgcOvuOa0SKKK2OR7mLfDbcEDpViM5h+goooKLFucYI6kVa8xiwGaKKYiXJBq1bSs5Ksc4FFFJlR3LNFFFI1P/Z" alt="Fotografía de Jan Key Chu Lao">
+    <div class="identidad">
+      <h1>Jan Key Chu Lao</h1>
+      <p class="cargo">Ingeniero Agrónomo · Especialista en Catastro y Sistemas de Información Geográfica</p>
+      <p class="resumen">Especialista de Catastro de la Superintendencia Nacional de los Registros Públicos (SUNARP), Zona Registral N° VI, Sede Pucallpa, con más de trece años de experiencia en catastro registral, saneamiento físico legal de predios y ordenamiento territorial en la región Ucayali.</p>
+      <div class="etiquetas">
+        <span>Catastro registral</span>
+        <span>Sistemas de Información Geográfica</span>
+        <span>Ordenamiento territorial</span>
+        <span>Saneamiento físico legal</span>
+        <span>Piloto RPAS</span>
+      </div>
+      <p class="contacto">Pucallpa, Ucayali, Perú · Colegio de Ingenieros del Perú N° 150512 · <a href="mailto:jankeychu@gmail.com">jankeychu@gmail.com</a></p>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <h2 class="titulo-bloque" id="cv">Curriculum Vitae</h2>
+
+  <div class="cv">
+    <div class="columna">
+
+      <div class="tarjeta-cv">
+        <h3>Formación académica</h3>
+        <ul class="linea-tiempo">
+          <li>
+            <div class="fecha">En curso</div>
+            <div class="puesto">Maestrante en Teledetección y Sistemas de Información Geográfica para el Desarrollo Sostenible</div>
+            <div class="lugar">Universidad Andina Simón Bolívar, Bolivia</div>
+          </li>
+          <li>
+            <div class="fecha">En curso</div>
+            <div class="puesto">Maestrante en Gestión Pública</div>
+            <div class="lugar">Universidad para el Desarrollo Andino, Perú</div>
+          </li>
+          <li>
+            <div class="fecha">Junio 2013</div>
+            <div class="puesto">Ingeniero Agrónomo</div>
+            <div class="lugar">Universidad Nacional de Ucayali, Pucallpa</div>
+          </li>
+          <li>
+            <div class="fecha">Setiembre 2012</div>
+            <div class="puesto">Bachiller en Ciencias Agropecuarias</div>
+            <div class="lugar">Universidad Nacional de Ucayali, Pucallpa</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="tarjeta-cv">
+        <h3>Experiencia profesional</h3>
+        <ul class="linea-tiempo">
+          <li>
+            <div class="fecha">Enero 2017 – actualidad</div>
+            <div class="puesto">Especialista de Catastro, Área de Catastro</div>
+            <div class="lugar">SUNARP, Zona Registral N° VI, Sede Pucallpa. Encargado de la coordinación del Área de Catastro en varios períodos entre 2021 y 2023.</div>
+          </li>
+          <li>
+            <div class="fecha">Julio 2013 – diciembre 2016</div>
+            <div class="puesto">Apoyo en la Unidad Registral, Área de Catastro</div>
+            <div class="lugar">SUNARP, Zona Registral N° VI, Sede Pucallpa</div>
+          </li>
+          <li>
+            <div class="fecha">Setiembre 2012 – julio 2013</div>
+            <div class="puesto">Practicante profesional, Área de Catastro</div>
+            <div class="lugar">SUNARP, Zona Registral N° VI, Sede Pucallpa</div>
+          </li>
+          <li>
+            <div class="fecha">2007 – 2011</div>
+            <div class="puesto">Coordinador local de votación, jefe de zona y jefe de aplicadores</div>
+            <div class="lugar">Oficina Nacional de Procesos Electorales e Instituto Nacional de Estadística e Informática, Pucallpa (incluye los Censos Nacionales 2007)</div>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="columna">
+
+      <div class="tarjeta-cv">
+        <h3>Diplomados</h3>
+        <ul class="lista-simple">
+          <li>Procedimientos Técnicos Registrales de la SUNARP <small>(Ilustre Colegio de Abogados del Callao, 2022)</small></li>
+          <li>Saneamiento Físico Legal de Predios <small>(Ilustre Colegio de Abogados de Cañete, 2022)</small></li>
+          <li>Alta Especialización en Ordenamiento Territorial <small>(Universidad Nacional de la Amazonía Peruana, 2020)</small></li>
+          <li>Alta Especialización en Sistema Catastral Predial Urbano <small>(Universidad Nacional Mayor de San Marcos, 2016)</small></li>
+          <li>Zonificación Ecológica Económica y Ordenamiento Territorial <small>(Universidad Nacional de Ucayali, 2013)</small></li>
+        </ul>
+      </div>
+
+      <div class="tarjeta-cv">
+        <h3>Especialización</h3>
+        <ul class="lista-simple">
+          <li>Operador GIS <small>(Instituto Nacional de Ingeniería TECPRO, 2023)</small></li>
+          <li>Gestión Ambiental <small>(Instituto Nacional de Ingeniería TECPRO, 2022)</small></li>
+          <li>Piloto de Aeronave Pilotada a Distancia, RPAS <small>(Century Flight Academy, 2021)</small></li>
+        </ul>
+      </div>
+
+      <div class="tarjeta-cv">
+        <h3>Conocimientos</h3>
+        <ul class="lista-simple">
+          <li>Técnica registral y catastral</li>
+          <li>Sistemas de Información Geográfica</li>
+          <li>Servicios web geográficos OGC (WMS, WFS, WCS) y GeoServer</li>
+          <li>Ofimática a nivel intermedio</li>
+          <li>Inglés básico</li>
+        </ul>
+      </div>
+
+      <div class="tarjeta-cv">
+        <h3>Ponencias</h3>
+        <ul class="lista-simple">
+          <li>Unificación de criterios registral notarial: independización de predios urbanos y rurales <small>(SUNARP, 2018)</small></li>
+          <li>Formalización de predios <small>(SUNARP, 2017)</small></li>
+          <li>Áreas Naturales Protegidas <small>(SUNARP, 2014)</small></li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= TAREA 1 ================= -->
+  <h2 class="titulo-bloque" style="margin-top: 34px;">Tarea 1: Publicación de servicios web geográficos</h2>
+  <p>Módulo: Arquitectura basada en servicios · Docente: Ph.D. Izar Sinde González · Espacio de trabajo en GeoServer: <strong>ChuLao</strong></p>
+
+  <section id="capas">
+    <h2>1. Capas publicadas en GeoServer</h2>
+    <p>Servidor: <code>https://geoserver.idesinde.com:8443/geoserver</code></p>
+    <p>Se publicaron tres capas vectoriales y un grupo de capas en el espacio de trabajo <code>ChuLao</code>:</p>
+    <ul>
+      <li><strong>Puntos:</strong> <code>ChuLao:puntos_parcelas</code>, ubicación de 8 parcelas de referencia (WGS84 UTM zona 18 Sur, EPSG:32718).</li>
+      <li><strong>Líneas:</strong> <code>ChuLao:linderos_parcelas</code>, linderos de 5 parcelas de referencia (EPSG:32718).</li>
+      <li><strong>Polígono:</strong> <code>ChuLao:aoi_parcelas</code>, área de interés que envuelve las parcelas (WGS84 geográficas, EPSG:4326).</li>
+      <li><strong>Grupo de capas:</strong> <code>ChuLao:grupo_parcelas</code>, las tres capas anteriores superpuestas.</li>
+    </ul>
+
+    <h3 class="sub">1.1 Visualización WMS con la operación GetMap</h3>
+    <p>Ámbito: provincia de Padre Abad, departamento de Ucayali, Perú. Cada visor pide a GeoServer la capa mediante la operación <code>WMS GetMap</code> (imagen PNG transparente) y la superpone a una imagen satelital de fondo. Se puede acercar con la rueda del ratón para ver el detalle de los linderos. Bajo cada visor está el enlace a la petición <code>GetMap</code> completa en EPSG:32718.</p>
+
+    <div class="galeria">
+      <div class="mapa">
+        <div class="visor" id="visorPuntos"></div>
+        <p><strong>Puntos</strong> · <code>ChuLao:puntos_parcelas</code><br><a class="peticion" id="enlaceMapaPuntos" target="_blank">Abrir petición GetMap</a></p>
+      </div>
+      <div class="mapa">
+        <div class="visor" id="visorLineas"></div>
+        <p><strong>Líneas</strong> · <code>ChuLao:linderos_parcelas</code><br><a class="peticion" id="enlaceMapaLineas" target="_blank">Abrir petición GetMap</a></p>
+      </div>
+      <div class="mapa">
+        <div class="visor" id="visorPoligono"></div>
+        <p><strong>Polígono</strong> · <code>ChuLao:aoi_parcelas</code><br><a class="peticion" id="enlaceMapaPoligono" target="_blank">Abrir petición GetMap</a></p>
+      </div>
+      <div class="mapa">
+        <div class="visor" id="visorGrupo"></div>
+        <p><strong>Grupo de capas</strong> · <code>ChuLao:grupo_parcelas</code><br><a class="peticion" id="enlaceMapaGrupo" target="_blank">Abrir petición GetMap</a></p>
+      </div>
+    </div>
+
+    <h3 class="sub">1.2 Descarga de las capas en formato Shapefile</h3>
+    <p>Cada enlace es una petición <code>WFS 1.0.0 GetFeature</code> con <code>outputFormat=shape-zip</code>. Un grupo de capas no es un tipo de objeto WFS, por eso su enlace pide las tres capas a la vez (<code>typeName</code> separados por coma) y el archivo .zip trae los tres shapefiles.</p>
+    <ul class="descargas">
+      <li><a class="boton" id="descargaPuntos" target="_blank">Descargar puntos (Shapefile)</a></li>
+      <li><a class="boton" id="descargaLineas" target="_blank">Descargar líneas (Shapefile)</a></li>
+      <li><a class="boton" id="descargaPoligono" target="_blank">Descargar polígono (Shapefile)</a></li>
+      <li><a class="boton" id="descargaGrupo" target="_blank">Descargar grupo de capas (Shapefile)</a></li>
+    </ul>
+  </section>
+
+  <section id="mdt">
+    <h2>2. Herramienta de descarga del Modelo Digital del Terreno</h2>
+    <p>Descarga el modelo digital del terreno <code>sinde:OIII-A2d-A1</code> (almacén <code>mdt</code>), publicado en el espacio de trabajo <code>sinde</code>, completo o una parte de él. La herramienta construye una petición <code>WCS 1.0.0 GetCoverage</code> en formato <code>image/tiff</code> (GeoTIFF), con remuestreo por <strong>convolución cúbica</strong> (<code>interpolation=bicubic</code>). El sistema de referencia es WGS84 UTM zona 17 Sur (EPSG:32717), en metros.</p>
+
+    <img class="vista-mdt" id="vistaMdt" alt="Vista WMS del modelo digital del terreno">
+
+    <div class="formulario">
+      <div>
+        <label for="resX">Resolución en X (metros)</label>
+        <input type="number" id="resX" value="5" min="0.1" step="any">
+      </div>
+      <div>
+        <label for="resY">Resolución en Y (metros)</label>
+        <input type="number" id="resY" value="5" min="0.1" step="any">
+      </div>
+    </div>
+
+    <p><strong>Extensión a descargar</strong> (por defecto, el modelo completo; cambia los valores para descargar solo una parte):</p>
+    <div class="formulario">
+      <div><label for="minX">X mínima (Este)</label><input type="number" id="minX" step="any"></div>
+      <div><label for="minY">Y mínima (Norte)</label><input type="number" id="minY" step="any"></div>
+      <div><label for="maxX">X máxima (Este)</label><input type="number" id="maxX" step="any"></div>
+      <div><label for="maxY">Y máxima (Norte)</label><input type="number" id="maxY" step="any"></div>
+    </div>
+
+    <button type="button" onclick="descargarMdt()">Descargar MDT en TIFF</button>
+    <button type="button" class="secundario" onclick="extensionCompleta()">Restablecer extensión completa</button>
+
+    <p id="mensaje"></p>
+    <p><a class="boton" id="enlaceMdt" target="_blank" style="display:none;">Si la descarga no empezó, haz clic aquí</a></p>
+    <p><strong>Petición generada:</strong></p>
+    <div id="urlGenerada"></div>
+  </section>
+
+</main>
+
+<footer>
+  Jan Key Chu Lao · Maestría en Teledetección y Sistemas de Información Geográfica para el Desarrollo Sostenible · Universidad Andina Simón Bolívar<br>
+  Página elaborada con HTML, CSS y JavaScript · Servicios OGC: WMS, WFS y WCS · GeoServer 2.19.1
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/ol@v10.3.1/dist/ol.js"></script>
+<script>
+  const SERVIDOR = "https://geoserver.idesinde.com:8443/geoserver";
+
+  // ---------- 1.1 Peticiones WMS GetMap ----------
+  // Extensión común en EPSG:32718: área de interés con margen de unos 1,5 km, relación de aspecto 3:8
+  const BBOX_CAPAS = "446200,9003300,458650,9036500";
+
+  function urlGetMap(capa) {
+    return SERVIDOR + "/ChuLao/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap" +
+      "&LAYERS=" + capa +
+      "&STYLES=" +
+      "&SRS=EPSG:32718" +
+      "&BBOX=" + BBOX_CAPAS +
+      "&WIDTH=360&HEIGHT=960" +
+      "&FORMAT=image/png";
+  }
+
+  // Visores OpenLayers: fondo satelital + capa WMS (cada visor hace una petición GetMap)
+  // Extensión del área de interés en longitud y latitud, con margen
+  const EXTENSION_LONLAT = [-75.495, -8.990, -75.370, -8.733];
+
+  function crearVisor(idVisor, idEnlace, capa) {
+    document.getElementById(idEnlace).href = urlGetMap(capa);
+    const visor = new ol.Map({
+      target: idVisor,
+      layers: [
+        new ol.layer.Tile({
+          source: new ol.source.XYZ({
+            url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+            attributions: "Imagen satelital: Esri, Maxar, Earthstar Geographics",
+            maxZoom: 19
+          })
+        }),
+        new ol.layer.Image({
+          source: new ol.source.ImageWMS({
+            url: SERVIDOR + "/ChuLao/wms",
+            params: { "LAYERS": capa, "FORMAT": "image/png", "TRANSPARENT": true, "VERSION": "1.1.1" },
+            serverType: "geoserver",
+            ratio: 1
+          })
+        })
+      ],
+      view: new ol.View({ center: ol.proj.fromLonLat([-75.4325, -8.8615]), zoom: 11 }),
+      controls: ol.control.defaults.defaults().extend([new ol.control.ScaleLine({ units: "metric" })])
+    });
+    // Encuadre al área de interés cuando el visor ya tiene su tamaño definitivo en la página
+    const extension = ol.proj.transformExtent(EXTENSION_LONLAT, "EPSG:4326", "EPSG:3857");
+    function encuadrar() {
+      visor.updateSize();
+      const tamano = visor.getSize();
+      if (tamano && tamano[0] > 0 && tamano[1] > 0) {
+        visor.getView().fit(extension, { size: tamano, padding: [10, 10, 10, 10] });
+      }
+    }
+    visor.once("rendercomplete", encuadrar);
+    window.addEventListener("load", encuadrar);
+  }
+
+  crearVisor("visorPuntos", "enlaceMapaPuntos", "ChuLao:puntos_parcelas");
+  crearVisor("visorLineas", "enlaceMapaLineas", "ChuLao:linderos_parcelas");
+  crearVisor("visorPoligono", "enlaceMapaPoligono", "ChuLao:aoi_parcelas");
+  crearVisor("visorGrupo", "enlaceMapaGrupo", "ChuLao:grupo_parcelas");
+
+  // ---------- 1.2 Peticiones WFS GetFeature en Shapefile ----------
+  function urlShapefile(tipos) {
+    return SERVIDOR + "/ows?SERVICE=WFS&VERSION=1.0.0&REQUEST=GetFeature" +
+      "&typeName=" + tipos +
+      "&outputFormat=shape-zip";
+  }
+
+  document.getElementById("descargaPuntos").href = urlShapefile("ChuLao:puntos_parcelas");
+  document.getElementById("descargaLineas").href = urlShapefile("ChuLao:linderos_parcelas");
+  document.getElementById("descargaPoligono").href = urlShapefile("ChuLao:aoi_parcelas");
+  document.getElementById("descargaGrupo").href =
+    urlShapefile("ChuLao:aoi_parcelas,ChuLao:linderos_parcelas,ChuLao:puntos_parcelas");
+
+  // ---------- 2. Herramienta WCS GetCoverage del MDT ----------
+  const MDT_COMPLETO = { minX: 875769.05, minY: 9988465.29, maxX: 878092.70, maxY: 9990773.93 };
+
+  document.getElementById("vistaMdt").src = SERVIDOR + "/sinde/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap" +
+    "&LAYERS=sinde:OIII-A2d-A1&STYLES=&SRS=EPSG:32717" +
+    "&BBOX=" + MDT_COMPLETO.minX + "," + MDT_COMPLETO.minY + "," + MDT_COMPLETO.maxX + "," + MDT_COMPLETO.maxY +
+    "&WIDTH=420&HEIGHT=417&FORMAT=image/png";
+
+  function extensionCompleta() {
+    document.getElementById("minX").value = MDT_COMPLETO.minX;
+    document.getElementById("minY").value = MDT_COMPLETO.minY;
+    document.getElementById("maxX").value = MDT_COMPLETO.maxX;
+    document.getElementById("maxY").value = MDT_COMPLETO.maxY;
+    document.getElementById("mensaje").innerHTML = "";
+  }
+
+  function descargarMdt() {
+    const resX = parseFloat(document.getElementById("resX").value);
+    const resY = parseFloat(document.getElementById("resY").value);
+    const minX = parseFloat(document.getElementById("minX").value);
+    const minY = parseFloat(document.getElementById("minY").value);
+    const maxX = parseFloat(document.getElementById("maxX").value);
+    const maxY = parseFloat(document.getElementById("maxY").value);
+    const mensaje = document.getElementById("mensaje");
+
+    if (isNaN(resX) || isNaN(resY) || resX <= 0 || resY <= 0) {
+      mensaje.innerHTML = "La resolución en X y en Y debe ser un número mayor que cero.";
+      return;
+    }
+    if (isNaN(minX) || isNaN(minY) || isNaN(maxX) || isNaN(maxY) || minX >= maxX || minY >= maxY) {
+      mensaje.innerHTML = "Revisa la extensión: la X mínima debe ser menor que la X máxima y la Y mínima menor que la Y máxima.";
+      return;
+    }
+    if (minX < MDT_COMPLETO.minX || maxX > MDT_COMPLETO.maxX || minY < MDT_COMPLETO.minY || maxY > MDT_COMPLETO.maxY) {
+      mensaje.innerHTML = "Atención: la extensión sale de los límites del MDT; las zonas fuera del modelo vendrán sin datos.";
+    } else {
+      mensaje.innerHTML = "";
+    }
+
+    const url = SERVIDOR + "/ows?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage" +
+      "&COVERAGE=sinde:OIII-A2d-A1" +
+      "&FORMAT=image/tiff" +
+      "&CRS=EPSG:32717" +
+      "&BBOX=" + minX + "," + minY + "," + maxX + "," + maxY +
+      "&RESX=" + resX +
+      "&RESY=" + resY +
+      "&interpolation=bicubic";
+
+    document.getElementById("urlGenerada").innerHTML = url;
+    const enlace = document.getElementById("enlaceMdt");
+    enlace.href = url;
+    enlace.style.display = "inline-block";
+    window.open(url, "_blank");
+  }
+
+  extensionCompleta();
+</script>
+
+</body>
+</html>
